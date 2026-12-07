@@ -13,7 +13,7 @@ env:
 
 jobs:
   python-ci:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     defaults:
       run:
         working-directory: ./src
@@ -56,7 +56,7 @@ jobs:
           path: .
 
   build-image:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     # if: ${{ github.ref_name == 'main' }}
     needs: python-ci
     steps:
