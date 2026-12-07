@@ -54,3 +54,14 @@ jobs:
         with:
           name: python-artifacts
           path: .
+
+  build-image:
+    runs-on: ubuntu-latest
+    # if: ${{ github.ref_name == 'main' }}
+    needs: python-ci
+    steps:
+      - name: Upload python artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-artifacts
+          path: .
